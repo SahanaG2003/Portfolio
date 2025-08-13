@@ -45,7 +45,7 @@ function About() {
         {showEdu && (
           <div className="dropdown-education" ref={eduRef}>
             <ul>
-              <li><strong>B.E – Channabasaveshara Institute Of Technology, Gubbi </strong><br />Year: 2021–2025<br />CGPA: 8.56</li>
+              <li><strong>B.E – Channabasaveshara Institute Of Technology, Gubbi </strong><br />Year: 2021–2025<br />CGPA: 8.73</li>
               <li><strong>PUC – Vidyavahini P U College, Tumkur</strong><br />Year: 2019–2021<br />Score: 98%</li>
               <li><strong>SSLC – Gireesha Girls High School, Hiriyur</strong><br />Year: 2016–2019<br />Score: 93.76%</li>
             </ul>

@@ -1,42 +1,57 @@
 import React from 'react';
 import './projects.css';
-import portfolioImage from '../assets/profile.jpg';
+import portfolioImage from '../assets/porfolio.png';
+import spedocity from '../assets/Spedocity.png';
+import Azelic from '../assets/azelic.png';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 
 const galleryImages = [
-  require('../assets/porfolio.png'),
+  require('../assets/meerise certi.jpg'),
+  require('../assets/meerise.jpg'),
   require('../assets/profile.jpg'),
-  require('../assets/porfolio.png'),
+  require('../assets/tcstechbytes.jpg'),
+  require('../assets/womens day awardee.jpg'),
+  require('../assets/best out.jpg'),
+
+
   // Add more if needed
 ];
 
 const projectList = [
   {
-    title: 'IV Bag Monitoring System',
-    description: 'A real-time IV fluid monitoring web app using Flask and Arduino.',
-    technologies: ['Flask', 'MySQL', 'Socket.IO', 'Arduino'],
-    github: 'https://github.com/yourusername/iv-monitor',
-    demo: 'https://yourdemo.com/iv-monitor',
-    image: portfolioImage,
-  },
-  {
-    title: 'Food Donation Platform',
-    description: 'A Django-based platform to connect donors with NGOs.',
-    technologies: ['Django', 'SQLite', 'Bootstrap'],
-    github: 'https://github.com/yourusername/food-donation',
+    title: 'Spedocity',
+    description: 'A Django-based platform which supports logistics and Home shifting.',
+    technologies: ['Django', 'SQLite', 'CSS'],
+    github: 'https://github.com/azelictechnologies/TG',
     demo: '',
-    image: 'https://via.placeholder.com/300x180?text=Food+Donation',
+    image: spedocity,
   },
   {
     title: 'Portfolio Website',
-    description: 'This very site built using React and styled with Tailwind/CSS.',
-    technologies: ['ReactJS', 'Tailwind', 'FontAwesome'],
-    github: 'https://github.com/yourusername/portfolio',
+    description: 'A portfolio developed by using ReactJs. This very site built using React and styled with CSS.',
+    technologies: ['ReactJS', 'CSS', 'FontAwesome'],
+    github: 'https://github.com/SahanaG2003/portfolio',
     demo: '',
-    image: 'https://via.placeholder.com/300x180?text=Portfolio',
+    image: portfolioImage,
+  },
+  {
+    title: 'Azelic Technologies',
+    description: 'A Startup company website, which offers IT end to end services.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'MySQL'],
+    github: 'https://github.com/azelictechnologies/Azelic_Technologies',
+    demo: 'https://yourdemo.com/iv-monitor',
+    image: Azelic,
+  },
+  {
+    title: 'IV Bag Monitoring System',
+    description: 'A real-time IV fluid monitoring web app using Flask and Arduino.',
+    technologies: ['Flask', 'MySQL', 'Socket.IO', 'Arduino'],
+    github: 'https://github.com/SahanaG2003/iv-monitor',
+    demo: 'https://yourdemo.com/iv-monitor',
+    image: portfolioImage,
   },
 ];
 
@@ -45,13 +60,15 @@ function Projects() {
     <section className="projects" id="projects">
       <h2 className="section-title">My Projects</h2>
 
-      {/* ✅ Project Cards Slider */}
+      {/* Project Cards Slider */}
       <Swiper
         modules={[Autoplay, Pagination]}
-        slidesPerView={1}
-        spaceBetween={20}
+        slidesPerView={2}
+        spaceBetween={30}
         loop={true}
-        autoplay={{ delay: 1500, disableOnInteraction: false }}
+        freeMode={true} 
+        speed={3000} 
+        autoplay={{ delay: 0, disableOnInteraction: false }}
         pagination={{ clickable: false }}
         className="projects-container"
         breakpoints={{
@@ -72,8 +89,8 @@ function Projects() {
                   ))}
                 </ul>
                 <div className="project-links">
-                  {/* {project.github && <a href={project.github} target="_blank">GitHub</a>}
-                  {project.demo && <a href={project.demo} target="_blank">Live Demo</a>} */}
+                  {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+                  {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Live Demo</a>}
                 </div>
               </div>
             </div>
@@ -81,20 +98,22 @@ function Projects() {
         ))}
       </Swiper>
 
-      {/* ✅ Gallery Section Slider */}
-      <h3 className="gallery-title">Project Gallery</h3>
+      {/* Gallery Section Slider */}
+      <h3 className="gallery-title">Photo Gallery</h3>
       <Swiper
         modules={[Autoplay, Pagination]}
-        slidesPerView={1}
-        spaceBetween={20}
+        slidesPerView={4}
+        spaceBetween={6}
         loop={true}
-        autoplay={{ delay: 1500, disableOnInteraction: false }}
+        freeMode={true} 
+        speed={3000}  
+        autoplay={{ delay: 0, disableOnInteraction: false }}
         pagination={{ clickable: false }}
         className="gallery-container"
         breakpoints={{
-          480: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
+          480: { slidesPerView: 2 },
+          768: { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
         }}
       >
         {galleryImages.map((img, i) => (
